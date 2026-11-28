@@ -1,0 +1,214 @@
+F.FEFFEEE                                                                [100%]
+=================================== ERRORS ====================================
+________ ERROR at setup of test_register_user_with_duplicate_username _________
+file D:\projects\expense-tracker\backend\users\test_auth.py, line 27
+  def test_register_user_with_duplicate_username(api_client, alice):
+file D:\projects\expense-tracker\backend\conftest.py, line 31
+  @pytest.fixture
+  def alice(db):
+E       fixture 'db' not found
+>       available fixtures: alice, alice_client, api_client, bob, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+D:\projects\expense-tracker\backend\conftest.py:31
+_______ ERROR at setup of test_user_login_returns_access_refresh_token ________
+file D:\projects\expense-tracker\backend\users\test_auth.py, line 53
+  def test_user_login_returns_access_refresh_token(api_client, alice):
+file D:\projects\expense-tracker\backend\conftest.py, line 31
+  @pytest.fixture
+  def alice(db):
+E       fixture 'db' not found
+>       available fixtures: alice, alice_client, api_client, bob, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+D:\projects\expense-tracker\backend\conftest.py:31
+____________ ERROR at setup of test_user_login_with_wrong_password ____________
+file D:\projects\expense-tracker\backend\users\test_auth.py, line 59
+  def test_user_login_with_wrong_password(api_client, alice):
+file D:\projects\expense-tracker\backend\conftest.py, line 31
+  @pytest.fixture
+  def alice(db):
+E       fixture 'db' not found
+>       available fixtures: alice, alice_client, api_client, bob, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+D:\projects\expense-tracker\backend\conftest.py:31
+______ ERROR at setup of test_refresh_endpoint_returns_new_access_token _______
+file D:\projects\expense-tracker\backend\users\test_auth.py, line 66
+  def test_refresh_endpoint_returns_new_access_token(api_client, alice):
+file D:\projects\expense-tracker\backend\conftest.py, line 31
+  @pytest.fixture
+  def alice(db):
+E       fixture 'db' not found
+>       available fixtures: alice, alice_client, api_client, bob, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+D:\projects\expense-tracker\backend\conftest.py:31
+================================== FAILURES ===================================
+___________________ test_register_user_with_hashed_password ___________________
+
+api_client = <rest_framework.test.APIClient object at 0x0000026A8983F230>
+
+    def test_register_user_with_hashed_password(api_client):
+        new_user = api_client.post(reverse("register"), PAYLOAD, format='json')
+>       assert new_user.status_code == status.HTTP_201_CREATED
+E       assert 400 == 201
+E        +  where 400 = <HttpResponse status_code=400, "text/html">.status_code
+E        +  and   201 = status.HTTP_201_CREATED
+
+users\test_auth.py:13: AssertionError
+---------------------------- Captured stderr call -----------------------------
+Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+------------------------------ Captured log call ------------------------------
+ERROR    django.security.DisallowedHost:log.py:283 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+_____________________ test_password_not_leak_in_response ______________________
+
+api_client = <rest_framework.test.APIClient object at 0x0000026A8A93A350>
+
+    def test_password_not_leak_in_response(api_client):
+      new_user = api_client.post(reverse("register"), PAYLOAD, format='json')
+>     assert 'password' not in new_user.data
+                               ^^^^^^^^^^^^^
+E     AttributeError: 'HttpResponse' object has no attribute 'data'
+
+users\test_auth.py:25: AttributeError
+---------------------------- Captured stderr call -----------------------------
+Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+------------------------------ Captured log call ------------------------------
+ERROR    django.security.DisallowedHost:log.py:283 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+_____________________ test_register_user_with_small_pass ______________________
+
+api_client = <rest_framework.test.APIClient object at 0x0000026A8A976060>
+
+    def test_register_user_with_small_pass(api_client):
+      payload = {"username":"new", "email":"sadfa@gmail.com", "password":"kd", "password2":"kd"}
+      new_user = api_client.post(reverse("register"), payload, format='json')
+      assert new_user.status_code == status.HTTP_400_BAD_REQUEST
+>     assert 'password' in new_user.data
+                           ^^^^^^^^^^^^^
+E     AttributeError: 'HttpResponse' object has no attribute 'data'
+
+users\test_auth.py:38: AttributeError
+---------------------------- Captured stderr call -----------------------------
+Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+------------------------------ Captured log call ------------------------------
+ERROR    django.security.DisallowedHost:log.py:283 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+_____________________ test_register_user_with_stale_token _____________________
+
+api_client = <rest_framework.test.APIClient object at 0x0000026A8A8DEE70>
+
+    def test_register_user_with_stale_token(api_client):
+      api_client.credentials(HTTP_AUTHORIZATION="Bearer stale-token")
+      payload = {"username":"new", "email":"lkdstoe@gmail.com", "password":"newpass", "password2":"newpass"}
+      new_user = api_client.post(reverse("register"), payload, format='json')
+>     assert new_user.status_code == status.HTTP_201_CREATED
+E     assert 400 == 201
+E      +  where 400 = <HttpResponse status_code=400, "text/html">.status_code
+E      +  and   201 = status.HTTP_201_CREATED
+
+users\test_auth.py:45: AssertionError
+---------------------------- Captured stderr call -----------------------------
+Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+------------------------------ Captured log call ------------------------------
+ERROR    django.security.DisallowedHost:log.py:283 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "D:\projects\expense-tracker\backend\venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+============================== warnings summary ===============================
+venv\Lib\site-packages\_pytest\config\__init__.py:1636
+  D:\projects\expense-tracker\backend\venv\Lib\site-packages\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: DJANGO_SETTINGS_MODULE
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+users\test_auth.py:6
+  D:\projects\expense-tracker\backend\users\test_auth.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.django_db - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.django_db
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED users/test_auth.py::test_register_user_with_hashed_password - assert 4...
+FAILED users/test_auth.py::test_password_not_leak_in_response - AttributeErro...
+FAILED users/test_auth.py::test_register_user_with_small_pass - AttributeErro...
+FAILED users/test_auth.py::test_register_user_with_stale_token - assert 400 =...
+ERROR users/test_auth.py::test_register_user_with_duplicate_username
+ERROR users/test_auth.py::test_user_login_returns_access_refresh_token
+ERROR users/test_auth.py::test_user_login_with_wrong_password
+ERROR users/test_auth.py::test_refresh_endpoint_returns_new_access_token
+4 failed, 1 passed, 2 warnings, 4 errors in 0.37s
