@@ -2,6 +2,7 @@ import pytest
 from rest_framework import status
 from django.contrib.auth.models import User
 from django.urls import reverse
+from ledger.models import HouseHold
 
 pytestmark = pytest.mark.django_db
 
@@ -69,4 +70,11 @@ def test_refresh_endpoint_returns_new_access_token(api_client, alice):
   res = api_client.post(reverse(REFRESH_URL), {"refresh":refresh_token}, format='json')
   assert res.status_code == status.HTTP_200_OK
   assert 'access' in res.data
-    
+
+def test_register_creates_personal_household_with_default_categories(api_client):
+  payload = {'username':'newuser', 'email':'newuser@gmail.com', 'password':'newpass123', 'password2':'newpass123'}
+  res = api_client.post(reverse('register'), payload, format='json')
+  assert res.status_code == status.HTTP_201_CREATED
+  user = User.objects.get(username='newuser')
+  household = HouseHold.objects.get(memberships__user=user)
+  assert household.categories.count() == 5
